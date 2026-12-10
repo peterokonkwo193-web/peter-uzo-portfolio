@@ -8,23 +8,28 @@ interface BrandLogoProps {
 }
 
 const sizeMap = {
-  sm: "h-11 w-12 p-1 rounded-xl",
-  md: "h-12 w-14 p-1 rounded-xl",
-  lg: "h-28 w-28 p-2.5 rounded-2xl",
+  sm: "h-11 w-12",
+  md: "h-13 w-14",
+  lg: "h-32 w-36",
 };
 
 export function BrandLogo({ size = "sm", className = "" }: BrandLogoProps) {
   return (
     <span
-      className={`inline-flex items-center justify-center bg-[#FFFFFF] border border-white/20 shadow-[0_4px_20px_rgba(48,95,246,0.18)] overflow-hidden shrink-0 ${sizeMap[size]} ${className}`}
+      className={`relative inline-flex items-center justify-center shrink-0 select-none ${sizeMap[size]} ${className}`}
     >
+      {/* Crisp feathered radial glow so the untouched PNG stays legible and melts seamlessly into #0A0A0D */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-3 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.52)_52%,rgba(48,95,246,0.12)_76%,transparent_100%)]"
+      />
       <Image
         src="/assets/pe-peter-studio-logo.png"
         alt="PE Peter Studio logo"
         width={804}
         height={914}
         priority
-        className="h-full w-full object-contain select-none"
+        className="relative z-10 h-full w-full object-contain scale-[1.2] -translate-y-[11%]"
       />
     </span>
   );
