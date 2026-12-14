@@ -37,7 +37,7 @@ export function Footer() {
                 </span>
               </a>
               <p className="max-w-sm text-sm text-[#B5B5BE] leading-relaxed mb-5">
-                Web Developer, Vibe Coder &amp; Graphic Designer helping businesses grow through high-converting digital experiences.
+                Web Developer &amp; Vibe Coder helping businesses grow through high converting digital experiences.
               </p>
 
               <div className="space-y-1.5 text-sm text-[#B5B5BE] mb-5">
@@ -157,17 +157,12 @@ export function Footer() {
                 </li>
                 <li>
                   <a href="#services" className="hover:text-[#305FF6] transition-colors">
-                    Graphic Design
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-[#305FF6] transition-colors">
                     Vibe Coding
                   </a>
                 </li>
                 <li>
                   <a href="#services" className="hover:text-[#305FF6] transition-colors">
-                    Brand Identity
+                    Web Applications
                   </a>
                 </li>
                 <li>

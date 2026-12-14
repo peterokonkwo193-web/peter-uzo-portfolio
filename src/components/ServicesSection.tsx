@@ -24,11 +24,11 @@ export function ServicesSection() {
             </span>
           </h2>
           <p className="text-[#B5B5BE] text-base leading-relaxed">
-            From stunning websites to powerful brand identities, I deliver complete digital solutions that convert visitors into customers.
+            From high converting websites to AI powered web applications, I deliver complete digital solutions that turn visitors into customers.
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-6">
           {SERVICES.map((service, idx) => (
             <motion.div
               key={service.title}

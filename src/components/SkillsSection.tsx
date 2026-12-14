@@ -24,7 +24,7 @@ export function SkillsSection() {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-6">
           {SKILL_GROUPS.map((group, groupIdx) => (
             <motion.div
               key={group.title}

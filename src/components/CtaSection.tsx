@@ -26,7 +26,7 @@ export function CtaSection() {
             Ready to Grow Your Business?
           </h2>
           <p className="mx-auto max-w-xl text-base sm:text-lg text-[#B5B5BE] leading-relaxed mb-9">
-            Let&apos;s create a website and visual identity that attracts customers and drives results. Book a free discovery call today—no obligation.
+            Let&apos;s create a website and digital presence that attracts customers and drives results. Book a free discovery call today with no obligation.
           </p>
         </Reveal>
 

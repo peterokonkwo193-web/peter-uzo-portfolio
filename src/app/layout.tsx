@@ -17,24 +17,23 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Peter Okonkwo | Peter Studio — Web Developer, Vibe Coder & Graphic Designer",
+  title: "Peter Okonkwo | Peter Studio | Web Developer & Vibe Coder",
   description:
-    "Peter Okonkwo (Peter Studio) — Web Developer, Vibe Coder & Graphic Designer building premium, mobile-responsive websites and AI-powered web applications for real estate, construction, interior design, and growing businesses.",
+    "Peter Okonkwo (Peter Studio) is a Web Developer and Vibe Coder building premium, mobile responsive websites and AI powered web applications for real estate, construction, interior design, and growing businesses.",
   keywords: [
     "Peter Okonkwo",
     "Peter Studio",
     "web developer",
     "vibe coder",
-    "graphic designer",
     "Next.js developer",
     "landing pages",
-    "brand identity",
+    "web applications",
     "freelancer",
   ],
   openGraph: {
-    title: "Peter Okonkwo | Peter Studio — Web Developer, Vibe Coder & Graphic Designer",
+    title: "Peter Okonkwo | Peter Studio | Web Developer & Vibe Coder",
     description:
-      "I design stunning brands and build conversion-focused websites that help businesses attract more customers, generate leads, and increase revenue.",
+      "I design and build high converting websites and modern web applications that help businesses attract more customers, generate leads, and increase revenue.",
     url: "https://peter-uzo-portfolio-omega.vercel.app/",
     siteName: "Peter Studio",
     type: "website",

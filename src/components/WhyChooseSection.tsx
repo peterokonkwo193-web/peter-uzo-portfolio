@@ -27,7 +27,7 @@ export function WhyChooseSection() {
                 </span>
               </h2>
               <p className="text-[#B5B5BE] text-base leading-relaxed mb-8">
-                Every project gets my full attention and a clear focus on results—not just aesthetics.
+                Every project gets my full attention and a clear focus on results, not just aesthetics.
               </p>
             </Reveal>
 

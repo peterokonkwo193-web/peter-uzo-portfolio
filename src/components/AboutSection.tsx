@@ -64,10 +64,10 @@ export function AboutSection() {
 
             <Reveal delay={0.08}>
               <p className="text-[#B5B5BE] text-base leading-relaxed mb-4">
-                My name is Peter Okonkwo. I&apos;m a Web Developer, Vibe Coder, and Graphic Designer focused on helping businesses establish a powerful online presence.
+                My name is Peter Okonkwo. I&apos;m a Web Developer and Vibe Coder focused on helping businesses establish a powerful online presence.
               </p>
               <p className="text-[#B5B5BE] text-base leading-relaxed mb-7">
-                I combine creativity and technology to create websites and visual identities that don&apos;t just look good—they generate results. Whether it&apos;s building a modern website, designing marketing materials, or creating a complete brand identity, I help businesses stand out and grow.
+                I combine creativity and technology to create websites and web applications that don&apos;t just look good, they generate results. Whether it&apos;s building a modern website, launching a custom web app, or crafting a responsive user interface, I help businesses stand out and grow.
               </p>
             </Reveal>
 

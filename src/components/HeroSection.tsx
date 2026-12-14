@@ -16,8 +16,8 @@ import { MagneticButton } from "./MagneticButton";
 import { AnimatedCounter } from "./AnimatedCounter";
 
 const HEADLINE_WORDS_LEFT = ["Helping", "Businesses", "Grow", "Through"];
-const HEADLINE_WORDS_ACCENT = ["High-Converting"];
-const HEADLINE_WORDS_RIGHT = ["Websites", "&", "Professional", "Design"];
+const HEADLINE_WORDS_ACCENT = ["High", "Converting"];
+const HEADLINE_WORDS_RIGHT = ["Websites", "&", "Web", "Apps"];
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -82,7 +82,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 rounded-full border border-[#305FF6]/30 bg-[#1E1E21]/90 px-4 py-2 text-xs sm:text-sm font-semibold text-white mb-6"
             >
               <Zap className="h-3.5 w-3.5 text-[#305FF6]" />
-              <span>Web Developer · Vibe Coder · Graphic Designer</span>
+              <span>Web Developer · Vibe Coder</span>
             </motion.div>
 
             {/* Word-by-word animated headline */}
@@ -146,7 +146,7 @@ export function HeroSection() {
               transition={{ duration: 0.55, delay: 0.65 }}
               className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg text-[#B5B5BE] leading-relaxed mb-8"
             >
-              I design stunning brands and build conversion-focused websites that help businesses attract more customers, generate leads, and increase revenue.
+              I build modern web applications and conversion focused websites that help businesses attract more customers, generate leads, and increase revenue.
             </motion.p>
 
             <motion.div
@@ -264,18 +264,9 @@ export function HeroSection() {
                 </motion.div>
 
                 <motion.div
-                  animate={prefersReduced ? undefined : { y: [0, 8, 0] }}
-                  transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
-                  className="hidden md:flex items-center gap-2 absolute bottom-10 -left-6 rounded-xl border border-white/15 bg-[#1E1E21]/90 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md shadow-lg"
-                >
-                  <span className="h-2 w-2 rounded-full bg-[#1D57CE]" />
-                  Graphic Designer
-                </motion.div>
-
-                <motion.div
                   animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-                  className="hidden md:flex items-center gap-2 absolute top-1/2 -right-8 rounded-xl border border-white/15 bg-[#1E1E21]/90 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md shadow-lg"
+                  className="hidden md:flex items-center gap-2 absolute bottom-10 -left-6 rounded-xl border border-white/15 bg-[#1E1E21]/90 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md shadow-lg"
                 >
                   <span className="h-2 w-2 rounded-full bg-white" />
                   Vibe Coder

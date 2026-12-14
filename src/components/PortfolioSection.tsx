@@ -12,7 +12,7 @@ const FILTERS: { id: ProjectCategory; label: string }[] = [
   { id: "all", label: "All Work" },
   { id: "web", label: "Websites" },
   { id: "app", label: "Web Apps" },
-  { id: "design", label: "UI & Graphic Design" },
+  { id: "design", label: "UI Design" },
 ];
 
 function ProjectCard({

@@ -68,7 +68,7 @@ export function ContactSection() {
                 Contact Details
               </h3>
               <p className="text-sm text-[#B5B5BE] leading-relaxed mb-6">
-                Whether you have a project in mind, need a free website audit, or just want to chat about your business goals — I&apos;m here.
+                Whether you have a project in mind, need a free website audit, or just want to chat about your business goals, I&apos;m here.
               </p>
             </div>
 
@@ -83,7 +83,7 @@ export function ContactSection() {
                   <Calendar className="h-4 w-4" />
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-xs text-[#B5B5BE]">Book a 15-Min Call</span>
+                  <span className="block text-xs text-[#B5B5BE]">Book a 15 Minute Call</span>
                   <span className="block truncate text-sm font-semibold text-white">
                     cal.com/peter-uzo-pifqyp/15min
                   </span>
@@ -243,8 +243,7 @@ export function ContactSection() {
                     </option>
                     <option>Business Website</option>
                     <option>Landing Page</option>
-                    <option>Brand Identity</option>
-                    <option>Graphic Design</option>
+                    <option>Web Application</option>
                     <option>Vibe Coding / MVP</option>
                     <option>Website Redesign</option>
                     <option>Other</option>
