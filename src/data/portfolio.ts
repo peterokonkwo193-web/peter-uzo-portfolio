@@ -121,6 +121,68 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 11,
+    category: "web",
+    title: "Atelier Lorne",
+    subtitle: "Interior Architecture · Spatial Design",
+    image: "/assets/projects/atelierlorne.jpg",
+    alt: "Atelier Lorne interior architecture and spatial design website",
+    width: 1200,
+    height: 750,
+    cardTags: ["Website", "Live Site"],
+    url: "https://atelierlorne.vercel.app/",
+    modalTags: ["Website", "Interior Architecture", "Spatial Design"],
+    problem:
+      "An interior architecture and spatial design studio needs a digital flagship that conveys craft across residential, hospitality, and commercial work while giving clients interactive tools to scope projects.",
+    solution:
+      "I built the Atelier Lorne web platform combining architectural case studies, design planning tools, curated objects, a client portal, scope estimation, and consultation booking with currency and unit switching.",
+    process: [
+      "Discovery",
+      "Information Architecture",
+      "UI Design",
+      "Interactive Tools",
+      "Development",
+      "Deploy",
+    ],
+    highlights: [
+      "Featured architectural commissions",
+      "Interactive scope & budget tools",
+      "Curated objects & mood board",
+      "Client portal & consultation booking",
+    ],
+  },
+  {
+    id: 12,
+    category: "web",
+    title: "Crownbridge Advisory",
+    subtitle: "UK Construction · Bid Consultancy",
+    image: "/assets/projects/crownbridge.jpg",
+    alt: "Crownbridge Advisory UK construction and infrastructure consultancy website",
+    width: 1200,
+    height: 750,
+    cardTags: ["Website", "Live Site"],
+    url: "https://crownbridge-tau.vercel.app/",
+    modalTags: ["Website", "Construction", "Infrastructure"],
+    problem:
+      "Public and regulated infrastructure contractors in the UK and Ireland need an authoritative advisory partner platform that demonstrates tender expertise, live opportunity tracking, and sector readiness.",
+    solution:
+      "I built the Crownbridge Advisory website featuring a live UK procurement radar across Rail, Energy, Civil, and Nuclear sectors, a bid readiness simulator, service breakdowns, and callback booking.",
+    process: [
+      "Brief",
+      "Sector Structuring",
+      "UI Design",
+      "Interactive Radar",
+      "Development",
+      "Deploy",
+    ],
+    highlights: [
+      "Live UK procurement tender radar",
+      "Bid readiness simulator",
+      "Twelve integrated advisory services",
+      "Framework wins & callback flow",
+    ],
+  },
+  {
     id: 0,
     category: "app",
     title: "Fareway Flight Comparison",
