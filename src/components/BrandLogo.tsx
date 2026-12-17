@@ -29,6 +29,7 @@ export function BrandLogo({ size = "sm", className = "" }: BrandLogoProps) {
         width={804}
         height={914}
         priority
+        unoptimized
         className="relative z-10 h-full w-full object-contain scale-[1.2] -translate-y-[11%]"
       />
     </span>

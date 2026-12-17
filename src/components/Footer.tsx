@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Briefcase, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowUp,
+  Briefcase,
+  Instagram,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import {
   BOOKING_URL,
   EMAIL,
@@ -29,15 +37,15 @@ export function Footer() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
             {/* Brand */}
-            <div className="lg:col-span-5">
-              <a href="#hero" className="inline-flex items-center gap-3 mb-4">
+            <div className="lg:col-span-4">
+              <Link href="/" className="inline-flex items-center gap-3 mb-4">
                 <BrandLogo size="md" />
                 <span className="font-[family-name:var(--font-syne)] text-lg font-extrabold text-white">
                   Peter Studio
                 </span>
-              </a>
+              </Link>
               <p className="max-w-sm text-sm text-[#B5B5BE] leading-relaxed mb-5">
-                Web Developer &amp; Vibe Coder helping businesses grow through high converting digital experiences.
+                Peter Uzo · AI Web Developer building high converting business websites, SaaS MVPs, and web applications.
               </p>
 
               <div className="space-y-1.5 text-sm text-[#B5B5BE] mb-5">
@@ -66,7 +74,7 @@ export function Footer() {
               <div className="flex items-center gap-2.5">
                 <a
                   href={`mailto:${EMAIL}`}
-                  aria-label="Email Peter Okonkwo"
+                  aria-label="Email Peter Uzo"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-[#B5B5BE] hover:border-[#305FF6] hover:text-white transition-colors"
                 >
                   <Mail className="h-4 w-4" />
@@ -113,62 +121,82 @@ export function Footer() {
             {/* Quick Links */}
             <div className="lg:col-span-2">
               <h4 className="font-[family-name:var(--font-syne)] text-sm font-bold text-white mb-4">
-                Quick Links
+                Navigation
               </h4>
-              <ul className="space-y-2.5 text-sm text-[#6B6B73]">
+              <ul className="space-y-2.5 text-sm text-[#B5B5BE]">
                 <li>
-                  <a href="#about" className="hover:text-[#305FF6] transition-colors">
+                  <Link href="/#portfolio" className="hover:text-[#305FF6] transition-colors">
+                    Case Studies
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#services" className="hover:text-[#305FF6] transition-colors">
+                    Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#about" className="hover:text-[#305FF6] transition-colors">
                     About
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#portfolio" className="hover:text-[#305FF6] transition-colors">
-                    Portfolio
-                  </a>
+                  <Link href="/#skills" className="hover:text-[#305FF6] transition-colors">
+                    Tech Stack
+                  </Link>
                 </li>
                 <li>
-                  <a href="#skills" className="hover:text-[#305FF6] transition-colors">
-                    Skills
-                  </a>
-                </li>
-                <li>
-                  <a href="#process" className="hover:text-[#305FF6] transition-colors">
-                    Process
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="hover:text-[#305FF6] transition-colors">
-                    Contact
-                  </a>
+                  <Link href="/#faq" className="hover:text-[#305FF6] transition-colors">
+                    FAQ
+                  </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Services */}
-            <div className="lg:col-span-2">
+            {/* Industry Solutions */}
+            <div className="lg:col-span-3">
               <h4 className="font-[family-name:var(--font-syne)] text-sm font-bold text-white mb-4">
-                Services
+                Industry Solutions
               </h4>
-              <ul className="space-y-2.5 text-sm text-[#6B6B73]">
+              <ul className="space-y-2.5 text-sm text-[#B5B5BE]">
                 <li>
-                  <a href="#services" className="hover:text-[#305FF6] transition-colors">
-                    Web Development
-                  </a>
+                  <Link
+                    href="/real-estate-website-development"
+                    className="hover:text-[#305FF6] transition-colors"
+                  >
+                    Real Estate Websites
+                  </Link>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#305FF6] transition-colors">
-                    Vibe Coding
-                  </a>
+                  <Link
+                    href="/construction-website-development"
+                    className="hover:text-[#305FF6] transition-colors"
+                  >
+                    Construction Websites
+                  </Link>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#305FF6] transition-colors">
-                    Web Applications
-                  </a>
+                  <Link
+                    href="/home-services-website-development"
+                    className="hover:text-[#305FF6] transition-colors"
+                  >
+                    Home Services Websites
+                  </Link>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#305FF6] transition-colors">
-                    Landing Pages
-                  </a>
+                  <Link
+                    href="/ai-web-application-development"
+                    className="hover:text-[#305FF6] transition-colors"
+                  >
+                    AI Web Applications
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/saas-mvp-development"
+                    className="hover:text-[#305FF6] transition-colors"
+                  >
+                    SaaS MVP Development
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -176,9 +204,9 @@ export function Footer() {
             {/* Get Started */}
             <div className="lg:col-span-3">
               <h4 className="font-[family-name:var(--font-syne)] text-sm font-bold text-white mb-4">
-                Get Started
+                Start a Project
               </h4>
-              <ul className="space-y-2.5 text-sm text-[#6B6B73]">
+              <ul className="space-y-2.5 text-sm text-[#B5B5BE]">
                 <li>
                   <a
                     href={BOOKING_URL}
@@ -186,17 +214,22 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="hover:text-[#305FF6] transition-colors"
                   >
-                    Free Consultation
+                    Book a 15 Minute Call
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="hover:text-[#305FF6] transition-colors">
-                    Get a Quote
-                  </a>
+                  <Link href="/#contact" className="hover:text-[#305FF6] transition-colors">
+                    Project Inquiry Form
+                  </Link>
                 </li>
                 <li>
-                  <a href="#contact" className="hover:text-[#305FF6] transition-colors">
-                    Free Website Audit
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#305FF6] transition-colors"
+                  >
+                    Chat on WhatsApp
                   </a>
                 </li>
                 <li>
@@ -209,27 +242,17 @@ export function Footer() {
                     Hire on Upwork
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#305FF6] transition-colors"
-                  >
-                    Chat on WhatsApp
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#6B6B73]">
-            <p>© 2026 Peter Okonkwo · Peter Studio. All Rights Reserved.</p>
+            <p>© 2026 Peter Uzo (Peter Okonkwo) · Peter Studio. All Rights Reserved.</p>
             <p>
-              Designed &amp; Built by{" "}
-              <a href="#hero" className="text-[#305FF6] hover:underline">
-                Peter Okonkwo
-              </a>
+              Built with Next.js &amp; Framer Motion ·{" "}
+              <Link href="/" className="text-[#305FF6] hover:underline">
+                peteruzo.site
+              </Link>
             </p>
           </div>
         </div>

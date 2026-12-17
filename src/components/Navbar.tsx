@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
@@ -9,6 +11,8 @@ import { BOOKING_URL, NAV_LINKS } from "@/data/portfolio";
 
 export function Navbar() {
   const prefersReduced = useReducedMotion();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,6 +27,11 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) {
+      setActiveId("");
+      return;
+    }
+
     const sectionIds = ["hero", ...NAV_LINKS.map((l) => l.id)];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -41,7 +50,7 @@ export function Navbar() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -58,14 +67,14 @@ export function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "py-3 bg-[#0A0A0D]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+          scrolled || !isHome
+            ? "py-3 bg-[#0A0A0D]/88 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
             : "py-5 bg-transparent"
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a
-            href="#hero"
+          <Link
+            href="/"
             aria-label="Peter Studio Home"
             className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#305FF6] rounded-xl"
           >
@@ -73,30 +82,37 @@ export function Navbar() {
             <span className="hidden sm:inline-block font-[family-name:var(--font-syne)] text-sm font-bold tracking-tight text-white">
               Peter Studio
             </span>
-          </a>
+          </Link>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-7"
+          >
             {NAV_LINKS.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = isHome && activeId === item.id;
               return (
-                <a
+                <Link
                   key={item.id}
                   href={item.href}
                   className={`relative text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#305FF6] rounded ${
                     isActive
                       ? "text-[#FFFFFF]"
-                      : "text-[#6B6B73] hover:text-[#FFFFFF]"
+                      : "text-[#B5B5BE] hover:text-[#FFFFFF]"
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-underline"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
                       className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded-full bg-[#305FF6]"
                     />
                   )}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -148,8 +164,8 @@ export function Navbar() {
             className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#0A0A0D]/98 backdrop-blur-2xl p-6 lg:hidden"
           >
             <div className="flex items-center justify-between">
-              <a
-                href="#hero"
+              <Link
+                href="/"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-3"
               >
@@ -157,7 +173,7 @@ export function Navbar() {
                 <span className="font-[family-name:var(--font-syne)] text-base font-bold text-white">
                   Peter Studio
                 </span>
-              </a>
+              </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -170,19 +186,24 @@ export function Navbar() {
 
             <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
               {NAV_LINKS.map((item, idx) => (
-                <motion.a
+                <motion.div
                   key={item.id}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
                   initial={prefersReduced ? undefined : { opacity: 0, x: 24 }}
                   animate={prefersReduced ? undefined : { opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * idx, duration: 0.3 }}
-                  className={`font-[family-name:var(--font-syne)] text-3xl font-extrabold transition-colors ${
-                    activeId === item.id ? "text-[#305FF6]" : "text-white hover:text-[#305FF6]"
-                  }`}
                 >
-                  {item.label}
-                </motion.a>
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`font-[family-name:var(--font-syne)] text-3xl font-extrabold transition-colors ${
+                      isHome && activeId === item.id
+                        ? "text-[#305FF6]"
+                        : "text-white hover:text-[#305FF6]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 
@@ -194,15 +215,15 @@ export function Navbar() {
                 variant="primary"
                 className="w-full"
               >
-                Book a Free Consultation
+                Book a Free Discovery Call
               </MagneticButton>
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex w-full items-center justify-center rounded-full border border-white/15 bg-[#1E1E21] py-3.5 text-sm font-semibold text-white"
               >
-                Hire Me
-              </a>
+                Let&apos;s Build Your Project
+              </Link>
             </div>
           </motion.div>
         )}

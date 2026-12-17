@@ -1,22 +1,34 @@
 "use client";
 
 import {
-  Globe,
-  Palette,
-  Zap,
-  Layers,
-  Smartphone,
-  TrendingUp,
+  Bot,
+  Building2,
   Code2,
-  PenTool,
-  Star,
-  Users,
-  Search,
-  Target,
-  Rocket,
+  Cpu,
+  Database,
+  GitBranch,
+  Globe,
+  HardHat,
   Headphones,
+  Layers,
+  LayoutDashboard,
+  LayoutTemplate,
   MessageCircle,
+  Palette,
+  PenTool,
+  Plug,
+  Rocket,
+  Search,
   ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Star,
+  Target,
+  Terminal,
+  TrendingUp,
+  Users,
+  Wrench,
+  Zap,
 } from "lucide-react";
 
 export type IconName =
@@ -35,7 +47,19 @@ export type IconName =
   | "rocket"
   | "headphones"
   | "message-circle"
-  | "shield-check";
+  | "shield-check"
+  | "sparkles"
+  | "building"
+  | "hard-hat"
+  | "wrench"
+  | "layout-dashboard"
+  | "layout-template"
+  | "bot"
+  | "cpu"
+  | "database"
+  | "git-branch"
+  | "plug"
+  | "terminal";
 
 export function IconByName({
   name,
@@ -77,5 +101,29 @@ export function IconByName({
       return <MessageCircle className={className} />;
     case "shield-check":
       return <ShieldCheck className={className} />;
+    case "sparkles":
+      return <Sparkles className={className} />;
+    case "building":
+      return <Building2 className={className} />;
+    case "hard-hat":
+      return <HardHat className={className} />;
+    case "wrench":
+      return <Wrench className={className} />;
+    case "layout-dashboard":
+      return <LayoutDashboard className={className} />;
+    case "layout-template":
+      return <LayoutTemplate className={className} />;
+    case "bot":
+      return <Bot className={className} />;
+    case "cpu":
+      return <Cpu className={className} />;
+    case "database":
+      return <Database className={className} />;
+    case "git-branch":
+      return <GitBranch className={className} />;
+    case "plug":
+      return <Plug className={className} />;
+    case "terminal":
+      return <Terminal className={className} />;
   }
 }
