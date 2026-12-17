@@ -12,6 +12,19 @@ import {
   ProjectItem,
 } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import PerspectiveTunnelHero from "./ui/perspective-tunnel-hero";
+
+const TUNNEL_SLUGS = [
+  "atelier-lorne",
+  "crownbridge-advisory",
+  "fareway",
+  "futo-ride",
+  "gulf-air-care",
+  "emergency-plumber-dubai",
+  "peter-ou-real-estate",
+  "j-and-o-luxury-boutique",
+  "rally-live-quiz-game",
+];
 
 function ProjectCard({
   project,
@@ -147,6 +160,10 @@ function ProjectCard({
 export function PortfolioSection() {
   const [filter, setFilter] = useState<IndustryFilter>("all");
 
+  const tunnelProjects = TUNNEL_SLUGS.map((slug) =>
+    PROJECTS.find((p) => p.slug === slug)
+  ).filter((p): p is ProjectItem => Boolean(p));
+
   const visibleProjects =
     filter === "all"
       ? PROJECTS
@@ -171,11 +188,18 @@ export function PortfolioSection() {
           </p>
         </Reveal>
 
+        {/* Interactive 3D Perspective Tunnel */}
+        <PerspectiveTunnelHero
+          projects={tunnelProjects}
+          skipHref="#portfolio-grid"
+        />
+
         {/* Industry Filters */}
-        <Reveal
-          delay={0.05}
-          className="flex flex-wrap items-center justify-center gap-2 mb-10"
-        >
+        <div id="portfolio-grid" className="scroll-mt-24">
+          <Reveal
+            delay={0.05}
+            className="flex flex-wrap items-center justify-center gap-2 mb-10"
+          >
           {PROJECT_FILTERS.map((f) => {
             const active = filter === f.id;
             return (
@@ -205,6 +229,7 @@ export function PortfolioSection() {
             <ProjectCard key={project.slug} project={project} index={idx} />
           ))}
         </motion.div>
+        </div>
       </div>
     </section>
   );

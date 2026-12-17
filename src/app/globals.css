@@ -12,7 +12,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #0A0A0D;
   color: #FFFFFF;
 }
@@ -20,7 +20,7 @@ html {
 body {
   background-color: #0A0A0D;
   color: #FFFFFF;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
